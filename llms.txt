@@ -1,0 +1,12 @@
+# GuideClean by Take
+
+> 100% local Chrome extension that captures browser clicks into numbered, PII-blurred step guides and native Excel (.xlsx) test evidence with zero cloud uploads.
+
+- Official Page: https://take-smart-media-lab.github.io/guideclean/
+- Chrome Web Store: https://chromewebstore.google.com/detail/mgdcdobidefoabakinpnknbeddonmelp
+- Privacy Policy: https://take-smart-media-lab.github.io/guideclean/privacy.html
+- Terms & Disclosure: https://take-smart-media-lab.github.io/guideclean/terms.html
+- Sister Products (Take Local-First Studio): https://cellcloak.pages.dev/suite.html
+  - CellCloak (CSV/Excel repair & reversible AI cloak): https://cellcloak.pages.dev/
+  - RedacTab (Live screen-sharing blur & fake data): https://take-smart-media-lab.github.io/redactab/
+- Support: take.app.support@gmail.com

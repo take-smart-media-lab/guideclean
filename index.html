@@ -8,8 +8,66 @@
     name="description"
     content="ブラウザ操作のクリックから番号付き赤枠・自動ぼかし入りの操作手順書とExcelテストエビデンス(.xlsx)を100%ローカルで自動生成。クラウド送信ゼロ・最小権限のChrome拡張機能。"
   />
+  <link rel="canonical" href="https://take-smart-media-lab.github.io/guideclean/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="GuideClean by Take" />
+  <meta property="og:title" content="GuideClean — ローカル操作手順書＆Excelテストエビデンス自動作成 Chrome拡張機能" />
+  <meta property="og:description" content="クリック操作から赤枠・自動ぼかし入りの操作手順書とネイティブExcel(.xlsx)エビデンスを100%ローカルで自動生成。クラウド送信ゼロ。" />
+  <meta property="og:url" content="https://take-smart-media-lab.github.io/guideclean/" />
+  <meta property="og:image" content="https://take-smart-media-lab.github.io/guideclean/assets/icon128.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:creator" content="@Takeappproject" />
   <link rel="icon" type="image/png" href="./assets/favicon.png" />
   <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "GuideClean",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Chrome, Edge, Brave (Chromium)",
+    "url": "https://take-smart-media-lab.github.io/guideclean/",
+    "offers": [
+      { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      { "@type": "Offer", "price": "7", "priceCurrency": "USD" },
+      { "@type": "Offer", "price": "39", "priceCurrency": "USD" }
+    ],
+    "description": "100% local Chrome extension that captures browser clicks into numbered, PII-blurred step guides and native Excel (.xlsx) test evidence with zero cloud uploads."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "撮影したスクリーンショットや手順データは外部サーバーに送られますか？",
+        "acceptedAnswer": { "@type": "Answer", "text": "一切送信されません。キャプチャ・ぼかし加工・HTML/PDF/Excel生成はすべてブラウザ内（100%オンデバイス）で完結します。" }
+      },
+      {
+        "@type": "Question",
+        "name": "出力された Excel (.xlsx) ファイルは通常の Microsoft Excel で開けますか？",
+        "acceptedAnswer": { "@type": "Answer", "text": "はい。標準のOOXML形式（.xlsx）でステップ表とPNG画像を直接埋め込んで生成するため、Microsoft Excel・LibreOffice・Google スプレッドシート等でそのまま開けます。Free版でも5ステップまでお試し出力できます。" }
+      },
+      {
+        "@type": "Question",
+        "name": "記録開始時にページアクセス権限（任意許可）が求められるのはなぜですか？",
+        "acceptedAnswer": { "@type": "Answer", "text": "インストール時には全サイト権限を要求せず、ユーザーがサイドパネルから複数ページを連続記録する瞬間にだけ任意権限（optional_host_permissions）を許可いただく最小権限設計のためです。" }
+      },
+      {
+        "@type": "Question",
+        "name": "日本の適格請求書（インボイスT番号）の発行に対応していますか？",
+        "acceptedAnswer": { "@type": "Answer", "text": "決済は海外のMerchant of Record（Polar）を通じて処理されるため、Polarの領収書が発行されますが、日本の適格請求書（インボイスT番号）の発行には非対応です。" }
+      },
+      {
+        "@type": "Question",
+        "name": "Chrome 以外のブラウザ（Edge や Brave）でも使えますか？",
+        "acceptedAnswer": { "@type": "Answer", "text": "はい。Google Chrome のほか、Microsoft Edge・Brave・Arc などの Chromium 系デスクトップブラウザで動作します。" }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -58,28 +116,31 @@
 
         <div class="preview-card" aria-label="GuideClean workflow preview">
           <div class="preview-head">
-            <span class="pill">Step 1 → Step 3</span>
-            <span class="preview-badge" data-ja="自動生成プレビュー" data-en="Auto-Generated Preview">自動生成プレビュー</span>
+            <span class="pill">CLICK CAPTURE → .XLSX EVIDENCE</span>
+            <span class="preview-badge" data-ja="100%ローカル自動生成" data-en="100% Local Auto-Build">100%ローカル自動生成</span>
           </div>
-          <div class="preview-step">
-            <span class="step-dot">1</span>
-            <div>
-              <strong data-ja="「新規請求書を作成」ボタンをクリック" data-en='Click "Create Invoice" button'>「新規請求書を作成」ボタンをクリック</strong>
-              <div class="preview-meta">2026-12-26 12:30:10 · <span data-ja="赤枠＋メール/金額を自動ぼかし" data-en="Red callout + auto-blurred PII">赤枠＋メール/金額を自動ぼかし</span></div>
+          <div class="visual-stage">
+            <div class="mock-browser-frame">
+              <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-url">erp.internal/invoices/new</span></div>
+              <div class="mock-content">
+                <div class="mock-row"><span class="mock-lbl">Client</span><span class="mock-blur-chip">████████ (PII Auto-Blur)</span></div>
+                <div class="mock-row"><span class="mock-lbl">Email</span><span class="mock-blur-chip">██████@████ (Blurred)</span></div>
+                <div class="mock-action-row">
+                  <span class="mock-target-btn"><span class="step-dot step-dot-sm">1</span> <span data-ja="保存して確定" data-en="Save & Confirm">保存して確定</span></span>
+                  <span class="mock-callout-tag" data-ja="赤枠＋番号を自動付与" data-en="Auto Red Box + #1">赤枠＋番号を自動付与</span>
+                </div>
+              </div>
             </div>
-          </div>
-          <div class="preview-step">
-            <span class="step-dot">2</span>
-            <div>
-              <strong data-ja="「取引先名」欄を入力／選択" data-en='Enter or select "Client Name"'>「取引先名」欄を入力／選択</strong>
-              <div class="preview-meta">2026-12-26 12:30:22 · <span data-ja="URL・タイムスタンプを自動記録" data-en="URL & timestamp captured">URL・タイムスタンプを自動記録</span></div>
-            </div>
-          </div>
-          <div class="preview-step">
-            <span class="step-dot">3</span>
-            <div>
-              <strong data-ja="「保存して確定」ボタンをクリック" data-en='Click "Save & Confirm" button'>「保存して確定」ボタンをクリック</strong>
-              <div class="preview-meta">2026-12-26 12:30:35 · <span data-ja="1クリックで Excel(.xlsx) / PDF / HTML 書き出し" data-en="1-click export to Excel (.xlsx) / PDF / HTML">1クリックで Excel(.xlsx) / PDF / HTML 書き出し</span></div>
+            <div class="mock-arrow-down" aria-hidden="true">↓ 1-Click Export (.xlsx / HTML / PDF)</div>
+            <div class="mock-xlsx-sheet">
+              <div class="mock-xlsx-head">
+                <strong>evidence_2026.xlsx</strong>
+                <span class="mock-xlsx-pill" data-ja="画像埋め込み・A4最適化" data-en="Embedded PNG · A4 Print">画像埋め込み・A4最適化</span>
+              </div>
+              <div class="mock-xlsx-grid">
+                <span class="mx-h">No.</span><span class="mx-h" data-ja="操作内容" data-en="Action">操作内容</span><span class="mx-h" data-ja="証跡" data-en="Evidence">証跡</span>
+                <span class="mx-c">Step 1</span><span class="mx-c" data-ja="「保存して確定」をクリック" data-en='Click "Save & Confirm"'>「保存して確定」をクリック</span><span class="mx-c mx-ok">PNG + URL + Time</span>
+              </div>
             </div>
           </div>
         </div>
@@ -140,7 +201,7 @@
               </tr>
               <tr>
                 <td data-ja="料金体系" data-en="Pricing">料金体系</td>
-                <td class="highlight-col"><span class="badge-good" data-ja="無料 / $7月 または $39買い切り" data-en="Free / $7 mo or $39 lifetime">無料 / $7月 または $39買い切り</span></td>
+                <td class="highlight-col"><span class="badge-good" data-ja="無料 / $7/月 または $39買い切り" data-en="Free / $7/mo or $39 lifetime">無料 / $7/月 または $39買い切り</span></td>
                 <td><span class="badge-weak" data-ja="月額 $15〜$35/人（買い切りなし）" data-en="$15–$35/user/month subscription">月額 $15〜$35/人（買い切りなし）</span></td>
               </tr>
               <tr>
@@ -167,7 +228,7 @@
             <ul class="price-list">
               <li><span class="trust-check">✓</span> <span data-ja="クリック連動ステップ記録（1手順書あたり5ステップまで記録・書き出し）" data-en="Click-to-capture steps (record & export up to 5 steps per guide)">クリック連動ステップ記録（1手順書あたり5ステップまで記録・書き出し）</span></li>
               <li><span class="trust-check">✓</span> <span data-ja="基本の個人情報自動ぼかし＆手動ドラッグモザイク編集" data-en="Basic auto PII blur & manual drag-to-blur mosaic editor">基本の個人情報自動ぼかし＆手動ドラッグモザイク編集</span></li>
-              <li><span class="trust-check">✓</span> <span data-ja="単一HTML手順書 / Markdown＋画像ZIP 書き出し" data-en="Single-file HTML & Markdown + images (.zip) export">単一HTML手順書 / Markdown＋画像ZIP 書き出し</span></li>
+              <li><span class="trust-check">✓</span> <span data-ja="単一HTML手順書 / Markdown＋画像ZIP / Excel (.xlsx) お試し出力（5ステップ・クレジット付）" data-en="HTML, Markdown + images (.zip), and native Excel (.xlsx) preview export (up to 5 steps with credit)">単一HTML手順書 / Markdown＋画像ZIP / Excel (.xlsx) お試し出力（5ステップ・クレジット付）</span></li>
             </ul>
             <a
               id="freeInstallBtn"
@@ -203,9 +264,9 @@
         </div>
         <p
           class="price-note"
-          data-ja="※ 決済および領収書発行は Polar（Merchant of Record）により安全に処理されます。購入後に発行されるライセンスキーを拡張機能へ入力するだけで即座にPro機能が有効になります。"
-          data-en="Payments & tax invoices are securely processed by Polar (Merchant of Record). Paste your license key inside GuideClean to unlock Pro immediately."
-        >※ 決済および領収書発行は Polar（Merchant of Record）により安全に処理されます。購入後に発行されるライセンスキーを拡張機能へ入力するだけで即座にPro機能が有効になります。</p>
+          data-ja="※ 決済および領収書発行は海外の Merchant of Record（Polar）により安全に処理されます（日本の適格請求書・インボイスT番号発行には非対応）。購入後に発行されるライセンスキーを拡張機能へ入力するだけで即座にPro機能が有効になります。"
+          data-en="Payments and receipts are securely processed by Polar (overseas Merchant of Record; Japanese Qualified Invoice T-number is not issued). Paste your license key inside GuideClean to unlock Pro immediately."
+        >※ 決済および領収書発行は海外の Merchant of Record（Polar）により安全に処理されます（日本の適格請求書・インボイスT番号発行には非対応）。購入後に発行されるライセンスキーを拡張機能へ入力するだけで即座にPro機能が有効になります。</p>
       </div>
     </section>
 
@@ -226,9 +287,30 @@
           <details class="faq-item">
             <summary data-ja="出力された Excel (.xlsx) ファイルは通常の Microsoft Excel で開けますか？" data-en="Does the exported Excel (.xlsx) file open natively in Microsoft Excel?">出力された Excel (.xlsx) ファイルは通常の Microsoft Excel で開けますか？</summary>
             <p
-              data-ja="はい。標準のOOXML形式（.xlsx）でステップ表とPNG画像を直接埋め込んで生成するため、Microsoft Excel・LibreOffice・Google スプレッドシート等でそのまま開いて編集・提出できます。"
-              data-en="Yes. GuideClean generates a standard OOXML (.xlsx) workbook with embedded PNG screenshots, URLs, timestamps, and captions that opens directly in Microsoft Excel and compatible spreadsheet apps."
-            >はい。標準のOOXML形式（.xlsx）でステップ表とPNG画像を直接埋め込んで生成するため、Microsoft Excel・LibreOffice・Google スプレッドシート等でそのまま開いて編集・提出できます。</p>
+              data-ja="はい。標準のOOXML形式（.xlsx）でステップ表とPNG画像を直接埋め込んで生成するため、Microsoft Excel・LibreOffice・Google スプレッドシート等でそのまま開いて編集・提出できます。Freeプランでも5ステップまでクレジット入りでお試し出力できます。"
+              data-en="Yes. GuideClean generates a standard OOXML (.xlsx) workbook with embedded PNG screenshots, URLs, timestamps, and captions that opens directly in Microsoft Excel and compatible spreadsheet apps. Free users can also preview up to 5 steps in .xlsx format (with a footer credit)."
+            >はい。標準のOOXML形式（.xlsx）でステップ表とPNG画像を直接埋め込んで生成するため、Microsoft Excel・LibreOffice・Google スプレッドシート等でそのまま開いて編集・提出できます。Freeプランでも5ステップまでクレジット入りでお試し出力できます。</p>
+          </details>
+          <details class="faq-item">
+            <summary data-ja="記録開始時にページアクセス権限（任意許可）が求められるのはなぜですか？" data-en="Why does Side Panel capture ask for optional page access permission?">記録開始時にページアクセス権限（任意許可）が求められるのはなぜですか？</summary>
+            <p
+              data-ja="GuideClean はインストール時に全サイト権限を要求しません。サイドパネルから複数ページをまたいで連続キャプチャを実行する瞬間に限り、Chrome の任意権限（optional_host_permissions）としてユーザーの明示的な許可をいただく安全設計です。許可後もページ内容が外部送信されることは一切ありません。"
+              data-en="GuideClean requests zero all-sites permissions at install time. Only when you explicitly start multi-page capture from the Side Panel does it request Chrome's optional_host_permissions so it can capture visible tabs locally. No page data is ever uploaded."
+            >GuideClean はインストール時に全サイト権限を要求しません。サイドパネルから複数ページをまたいで連続キャプチャを実行する瞬間に限り、Chrome の任意権限（optional_host_permissions）としてユーザーの明示的な許可をいただく安全設計です。許可後もページ内容が外部送信されることは一切ありません。</p>
+          </details>
+          <details class="faq-item">
+            <summary data-ja="日本の適格請求書（インボイスT番号）の発行に対応していますか？" data-en="Do you issue Japanese Qualified Invoices (Invoice T-Number)?">日本の適格請求書（インボイスT番号）の発行に対応していますか？</summary>
+            <p
+              data-ja="Proライセンスの決済・領収書発行は海外の Merchant of Record（Polar）を通じて処理されます。Polar から領収書（Receipt/Invoice）が自動発行されますが、日本の適格請求書（インボイスT番号）の発行には非対応ですので、あらかじめご了承ください。"
+              data-en="Pro payments and receipts are handled by Polar as an overseas Merchant of Record. Standard Polar receipts are issued automatically, but Japanese Qualified Invoice (T-number) receipts are not supported."
+            >Proライセンスの決済・領収書発行は海外の Merchant of Record（Polar）を通じて処理されます。Polar から領収書（Receipt/Invoice）が自動発行されますが、日本の適格請求書（インボイスT番号）の発行には非対応ですので、あらかじめご了承ください。</p>
+          </details>
+          <details class="faq-item">
+            <summary data-ja="Chrome 以外のブラウザ（Edge や Brave）でも使えますか？" data-en="Does GuideClean work on Microsoft Edge, Brave, or Arc?">Chrome 以外のブラウザ（Edge や Brave）でも使えますか？</summary>
+            <p
+              data-ja="はい。Google Chrome のほか、Microsoft Edge・Brave・Arc などの Chromium 系デスクトップブラウザで動作します。ライブ画面共有時のリアルタイムぼかしには姉妹拡張の RedacTab、CSV/Excel修復＆AI匿名化には CellCloak もあわせてご利用いただけます。"
+              data-en="Yes. GuideClean works on Google Chrome, Microsoft Edge, Brave, Arc, and other Chromium desktop browsers. For real-time screen-sharing blur check out our companion extension RedacTab, and for local CSV/Excel repair & AI cloaking try CellCloak."
+            >はい。Google Chrome のほか、Microsoft Edge・Brave・Arc などの Chromium 系デスクトップブラウザで動作します。ライブ画面共有時のリアルタイムぼかしには姉妹拡張の RedacTab、CSV/Excel修復＆AI匿名化には CellCloak もあわせてご利用いただけます。</p>
           </details>
         </div>
       </div>
@@ -242,6 +324,10 @@
         <div style="font-size: 12px; margin-top: 6px; opacity: 0.78;" data-ja="※記載の会社名・製品名・サービス名は各社の商標または登録商標です。GuideCleanはこれら各社と提携・公認されたものではありません。" data-en="All third-party company and product names are trademarks of their respective owners. GuideClean is independent and unaffiliated.">※記載の会社名・製品名・サービス名は各社の商標または登録商標です。GuideCleanはこれら各社と提携・公認されたものではありません。</div>
       </div>
       <div class="footer-links">
+        <a href="https://cellcloak.pages.dev/suite.html" target="_blank" rel="noopener noreferrer" data-ja="Takeの3製品一覧" data-en="All Tools by Take">Takeの3製品一覧</a>
+        <a href="https://cellcloak.pages.dev/" target="_blank" rel="noopener noreferrer">CellCloak</a>
+        <a href="https://take-smart-media-lab.github.io/redactab/" target="_blank" rel="noopener noreferrer">RedacTab</a>
+        <a href="https://x.com/Takeappproject" target="_blank" rel="noopener noreferrer">X (@Takeappproject)</a>
         <a href="./privacy.html" data-ja="プライバシーポリシー" data-en="Privacy Policy">プライバシーポリシー</a>
         <a href="./terms.html" data-ja="利用規約・特商法表記" data-en="Terms & Disclosure">利用規約・特商法表記</a>
       </div>

@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://take-smart-media-lab.github.io/guideclean/sitemap.xml
+
+Sitemap: https://guideclean.takeappproject.com/sitemap.xml
